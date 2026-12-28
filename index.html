@@ -2129,7 +2129,7 @@ body{font-family:var(--text);line-height:1.52;font-size:clamp(16px,1.22vw,19px);
 #stage .cap-head p,#stage .faq-titulo p{font-size:clamp(18px,1.41vw,23px);line-height:1.48;letter-spacing:-.012em;color:var(--dim);max-width:46ch}
 #stage :is(summary,details){padding:0;border:0;background:transparent;margin:0;min-width:0;color:inherit}
 #stage details{border-top:1px solid var(--filete)}
-#stage .categorias details:last-of-type,#stage .faq-lista details:last-child{border-bottom:1px solid var(--filete)}
+#stage .categorias details:last-of-type,#stage :is(.faq-lista,.faq-medida) details:last-child{border-bottom:1px solid var(--filete)}
 #stage summary{display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none;text-align:left;min-height:56px;padding:20px 0;line-height:1.28;position:relative;letter-spacing:-.014em;font-weight:540}
 #stage summary::-webkit-details-marker{display:none}#stage summary::marker{content:""}
 #stage summary .icn{width:24px;height:24px;stroke-width:1.45;flex:none}
@@ -2211,8 +2211,8 @@ body{font-family:var(--text);line-height:1.52;font-size:clamp(16px,1.22vw,19px);
 #stage .faq-titulo h2{max-width:12ch}
 #stage .faq-titulo p{margin:26px 0 18px;max-width:34ch}
 #stage .faq-titulo .enlace{color:var(--brand)}
-#stage .faq-lista summary{padding:22px 0;min-height:74px;font-size:clamp(18px,1.48vw,25px);font-weight:590}
-#stage .faq-lista details>div{font-size:clamp(16px,1.21vw,19px);line-height:1.58}
+#stage :is(.faq-lista,.faq-medida) summary{padding:22px 0;min-height:74px;font-size:clamp(18px,1.48vw,25px);font-weight:590}
+#stage :is(.faq-lista,.faq-medida) details>div{font-size:clamp(16px,1.21vw,19px);line-height:1.58}
 #stage .pie{--logocol:var(--signal);padding:50px 0 calc(88px + var(--safe));margin:0;color:var(--crema);background:var(--negro)}
 [data-look="2"] #stage .pie{background:var(--plomo)}
 #stage .pie-principal,#stage .pie-datos{display:flex;align-items:center;gap:16px 40px;justify-content:space-between;flex-wrap:wrap}
@@ -2253,7 +2253,7 @@ body{font-family:var(--text);line-height:1.52;font-size:clamp(16px,1.22vw,19px);
  [data-look="2"] #stage .mision .mo-wh__text,[data-look="3"] #stage .mision .mo-wh__text{font-size:clamp(30px,7.45vw,49px);line-height:1.1}
  #stage .futuro{padding-top:26px;grid-template-columns:minmax(0,1fr);gap:18px}#stage .futuro h3{font-size:clamp(26px,7.3vw,40px);max-width:23ch}
  #stage .futuro p{font-size:17px;line-height:1.5}#stage main>.preguntas>.wrap{grid-template-columns:minmax(0,1fr);gap:26px!important}
- #stage .faq-titulo p{margin:14px 0 0}#stage .faq-titulo .enlace{margin-top:4px}#stage .faq-lista summary{padding:19px 0;font-size:18px;gap:20px;line-height:1.3;font-weight:590}
+ #stage .faq-titulo p{margin:14px 0 0}#stage .faq-titulo .enlace{margin-top:4px}#stage :is(.faq-lista,.faq-medida) summary{padding:19px 0;font-size:18px;gap:20px;line-height:1.3;font-weight:590}
  #stage .pie{padding-top:33px}#stage .pie-datos{gap:8px;margin-top:19px;padding-top:10px}#stage .pie-principal{gap:0 20px}#stage .pie-principal .firma{width:100%;margin-bottom:13px}
  #stage .pie-principal a:not(.firma){font-size:15px}#stage .pie details summary{justify-content:flex-start;gap:8px;min-height:46px}
 }
@@ -2364,6 +2364,13 @@ body{font-family:var(--text);line-height:1.52;font-size:clamp(16px,1.22vw,19px);
 }
 @media(min-width:541px) and (max-width:760px) and (max-height:460px){#stage .escenas button .icn{display:none}#stage .orbita .visor{padding:12px}#stage .casa .hero__lead{display:none}#stage .casa h1{margin-bottom:12px}#stage .caribe .hero__lead{margin:7px 0 10px}#stage .orbita .hero-text{grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:16px}}
 @media(max-height:360px) and (min-width:541px){:root{--navh:52px;--foot-clear:59px}#stage .hero .hero-text{padding-block:calc(var(--navh) + 10px) 63px}#stage .caribe h1{font-size:39px}#stage .orbita .visor{gap:8px;padding:10px}#stage .escena-texto h2{font-size:20px}#stage .escena-texto p{line-height:1.22;font-size:15px}#stage .escenas button{min-height:44px}#stage .casa .hero__lead{display:none}#stage .casa h1{margin-bottom:10px}}
+
+#stage .faq-marco{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+#stage .faq-medida{grid-area:1/1;visibility:hidden;pointer-events:none;user-select:none}
+#stage .faq-medida details[open]{display:grid;grid-template-columns:minmax(0,1fr)}
+#stage .faq-medida details[open]::details-content{display:grid;grid-template-columns:minmax(0,1fr);transition:none}
+#stage .faq-medida details[open]>div{grid-area:2/1;animation:none}
+#stage .faq-lista{grid-area:1/1;align-self:start;overflow-anchor:none}
 
 #stage #calculadora>.wrap{gap:clamp(22px,3vw,42px)}
 #calculadora .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:var(--hgap);align-items:start;font:500 16px/1.4 var(--text);font-variant-numeric:tabular-nums}
@@ -3047,13 +3054,25 @@ async function copiar(){const text=textoGuia(),aviso=first('#aviso');first('.tex
 function descargar(){const text=textoGuia();try{const link=document.createElement('a');const url=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}));link.href=url;link.download=`Solarpunk-${ui.espacio}-${ui.meta}.txt`;link.hidden=true;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);first('#aviso').textContent='Si no se inicia la descarga, usa «Copiar texto».'}catch{manual(text)}}
 function antesDeCambiar(){if(activo&&first('.hero')){destino=identificado();ui.faq=all('.faq-lista details').findIndex(d=>d.open);ui.foto=first('[data-equipo][open]')?.dataset.equipo||'';guardarURL(destino)}else if(!activo){destino=ids.includes(primerHash)?primerHash:'inicio'}root.classList.add('m-enter-done')}
 let entradaSolar;
+function reservarPreguntas(){
+ const preguntas=first('.faq-lista');
+ if(!preguntas||preguntas.parentElement.classList.contains('faq-marco'))return;
+ // Una copia sin interacción mide las preguntas cerradas más la respuesta más alta.
+ const marco=document.createElement('div'),medida=preguntas.cloneNode(true);
+ marco.className='faq-marco';medida.className='faq-medida';
+ medida.inert=true;medida.setAttribute('aria-hidden','true');
+ const filas=all('details',medida),ultima=filas.at(-1);
+ for(const fila of filas){fila.open=false;ultima.append(first('div',fila))}
+ ultima.open=true;preguntas.replaceWith(marco);marco.append(medida,preguntas);
+}
 function iniciar(i){
+ reservarPreguntas();
  iniciarCalculadora();iniciarSoluciones();
  first('#menu').inert=innerWidth<=925;
  entradaSolar?.disconnect();
  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   entradaSolar=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('sp-arrive');entradaSolar.unobserve(e.target)}},{rootMargin:'0px 0px -5%'});
-  all('#soluciones .sol-spread,.catalogo .cap-head,#calculadora .cap-head,.gente .cap-head,.faq-titulo,.guia .cap-head,.persona,.pie-principal').forEach(el=>entradaSolar.observe(el));
+  all('#soluciones .sol-spread,.catalogo .cap-head,#calculadora .cap-head,.gente .cap-head,.guia .cap-head,.persona,.pie-principal').forEach(el=>entradaSolar.observe(el));
  }
  const firstTime=!activo;vista=i;root.dataset.look=String(i+1);fragmento='';document.title='Solar Punk | '+vistas[i];first('meta[name="theme-color"]',document)?.setAttribute('content',['#182720','#090f14','#f7f5eb'][i]);
  if(firstTime && document.readyState==='loading')root.classList.remove('m-enter-done');
@@ -3071,7 +3090,7 @@ app.addEventListener('click',e=>{const el=e.target.closest('button,a,summary');i
  if(el.id==='guardar'){descargar();return}if(el.id==='copiar'){copiar();return}
  if(el.matches('summary')){const d=el.parentElement;
   if(d.hasAttribute('data-equipo')){if(!d.open){e.preventDefault();mostrarEquipo(d.dataset.equipo)}return}
-  if(d.closest('.faq-lista')&&!d.open){const top=el.getBoundingClientRect().top; for(const o of all('.faq-lista details'))if(o!==d)o.open=false;const now=el.getBoundingClientRect().top;if(now<first('.mast').offsetHeight+15)window.scrollBy(0,Math.round(now-top));return}
+  if(d.closest('.faq-lista')&&!d.open){for(const o of all('.faq-lista details[open]'))if(o!==d)o.open=false;return}
  }
 });
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.mast'))cambiarMenu(false)});
