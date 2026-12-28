@@ -2685,22 +2685,50 @@ function iniciarSoluciones(){
  zona.dataset.ready='true';
  const casos={"10": ["Riega con el sol", "Usa las horas de sol para bombear agua y almacenarla en un tanque. Para elegir la bomba hacen falta el caudal y la altura hasta el depósito.", "Bomba solar y tanque", "Calcular el consumo de la bomba"], "6": ["Que siga el servicio", "Separa el consumo de los aires del que necesitan las bombas y la recepción. Así puedes comparar el respaldo de todo el hotel con el de las áreas esenciales.", "Paneles, baterías y monitoreo", "Calcular para mi hotel"], "5": ["El frío no puede esperar", "Si se va la luz, ¿qué pasa con la mercancía? Calcula el consumo del local completo y reserva la batería para las vitrinas, los cuartos fríos y las cajas.", "Refrigeración y puntos de venta", "Calcular para mi comercio"], "7": ["Pon el techo a producir", "Compara el consumo de los turnos de día con la energía que podrían aportar los paneles. Separa los motores de los equipos de control para decidir qué mantener activo.", "Autoconsumo y respaldo selectivo", "Calcular para mi fábrica"], "11": ["Energía para áreas comunes", "Empieza por las bombas de agua, los pasillos y el portón. Si el edificio está en planos, identifica el espacio del techo y los circuitos comunes antes de construir.", "Bombas, luces y acceso", "Calcular las áreas comunes"], "1": ["La casa sigue encendida", "Elige qué no puede faltar en un apagón. Compara la luz y el abanico con un sistema que también mantenga la nevera y el televisor.", "Paneles, inversor y batería", "Calcular para mi casa"], "12": ["Energía donde estés", "Suma las horas que usas la laptop, las luces y el celular. Mira la capacidad de batería en el desglose y compárala con una estación portátil.", "Estación portátil y panel de recarga", "Estimar mi consumo"]};
  const fotos={"10": ["fincas", "Paneles sobre perfiles metálicos junto a un tanque de riego en una plantación de plátanos"], "6": ["hoteles", "Paneles en el techo de un hotel frente a la playa"], "5": ["comercios", "Supermercado con una cubierta fotovoltaica"], "7": ["industria", "Nave industrial con filas de paneles y muelles de carga"], "11": ["condominios", "Condominio con paneles sobre los edificios y jardín común"], "1": ["hogares", "Casa tropical con paneles integrados en el techo"], "12": ["portatiles", "Estación portátil conectada a un panel plegable frente al mar"]};
+ const visor=first('.sol-ventana',zona),enlace=first('.sol-foto a',zona);
+ const portada=first('img',visor),cache=new Map();
  let solicitud=0;
+ function preparar(id,prioridad='low'){
+  const previa=cache.get(id);
+  if(previa){
+   if(prioridad==='high')previa.foto.fetchPriority='high';
+   return previa.lista;
+  }
+  const [nombre,alt]=fotos[id];
+  const foto=id===10&&portada.isConnected?portada:new Image(1600,900);
+  foto.fetchPriority=prioridad;foto.loading='eager';foto.decoding='async';
+  if(foto!==portada){
+   foto.alt=alt;foto.sizes=portada.sizes;
+   foto.srcset=`fotos/${nombre}-m.webp 800w, fotos/${nombre}.webp 1600w`;
+   foto.src=`fotos/${nombre}.webp`;
+  }
+  const lista=foto.decode().then(()=>foto).catch(()=>{
+   if(foto.complete&&foto.naturalWidth)return foto;
+   cache.delete(id);return null;
+  });
+  cache.set(id,{foto,lista});return lista;
+ }
+ function precargar(){
+  if(!zona.isConnected)return;
+  for(const boton of all('[data-sol]',zona))preparar(+boton.dataset.sol);
+ }
+ if(document.readyState==='complete')precargar();
+ else window.addEventListener('load',precargar,{once:true});
  async function mostrarFoto(id){
-  const turno=++solicitud,[nombre,alt]=fotos[id],visor=first('.sol-ventana'),enlace=first('.sol-foto a');
-  enlace.href=`fotos/${nombre}.jpg`;
-  const foto=new Image(1600,900);foto.alt=alt;foto.decoding='async';
-  foto.sizes='(max-width: 820px) 92vw, 47vw';
-  foto.srcset=`fotos/${nombre}-m.webp 800w, fotos/${nombre}.webp 1600w`;
-  foto.src=`fotos/${nombre}.webp`;
-  try{await foto.decode()}catch{if(turno===solicitud)visor.replaceChildren(foto);return}
+  const turno=++solicitud;
+  enlace.href=`fotos/${fotos[id][0]}.jpg`;
+  let foto=await preparar(id,'high');
+  if(!foto&&turno===solicitud)foto=await preparar(id,'high');
   if(turno!==solicitud||!zona.isConnected)return;
+  if(!foto){visor.textContent='No se pudo cargar la foto. Toca la categoría para reintentar.';return}
   visor.replaceChildren(foto);
+  foto.getAnimations().forEach(a=>a.cancel());
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)foto.animate([{opacity:.55,transform:'scale(1.026)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'});
  }
  let perfil=10;
  zona.addEventListener('click',ev=>{
-  const boton=ev.target.closest('[data-sol]');if(!boton||+boton.dataset.sol===perfil)return;
+  const boton=ev.target.closest('[data-sol]');if(!boton)return;
+  if(+boton.dataset.sol===perfil){if(!cache.has(perfil))mostrarFoto(perfil);return}
   perfil=+boton.dataset.sol;
   const [titulo,copy,tag,accion]=casos[perfil];
   all('[data-sol]').forEach(b=>b.setAttribute('aria-pressed',String(b===boton)));
